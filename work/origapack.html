@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Origapack — Uğur Akdoğan</title>
+<meta name="description" content="Reels shot on the print floor and cut to the sound, for a packaging maker's Instagram.">
+<meta property="og:title" content="Origapack — Uğur Akdoğan">
+<meta property="og:description" content="Reels shot on the print floor and cut to the sound, for a packaging maker's Instagram.">
+<meta property="og:image" content="../img/origapack/board.jpg">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' fill='%23f1efea'/><circle cx='16' cy='16' r='8' fill='none' stroke='%230f0f0f' stroke-width='2.4'/><path d='M16 2v28M2 16h28' stroke='%230f0f0f' stroke-width='2.4'/></svg>">
+<link rel="preload" href="../fonts/inter.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../css/site.css">
+</head>
+<body>
+<div class="ruler" aria-hidden="true"></div>
+<div class="w">
+<header class="top">
+  <a class="name" href=".././"><svg class="reg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 0v24M0 12h24"/></svg><span>Uğur Akdoğan</span></a>
+  <span class="role mono">Visual communication designer — Istanbul</span>
+  <nav><span class="avail mono"><i></i>Open to internships</span><a href=".././" aria-current="page">Work</a><a href="../about.html">About</a><a href="https://www.linkedin.com/in/ugurakdogannn" target="_blank" rel="noopener">LinkedIn ↗</a></nav>
+</header>
+<main>
+<section class="ph" style="--acc:var(--m)">
+  <div class="kick mono"><span><i class="chip"></i>02 / M</span><span>Reels, internship</span><span>2026</span></div>
+  <h1 class="rv">Origapack</h1>
+  <p class="idea rv">Reels shot on the print floor and cut to the sound, for a packaging maker's Instagram.</p>
+</section>
+<div class="meta"><div><i class='mono'>Role</i>Graphic Design Intern</div><div><i class='mono'>Year</i>Jul — Sep 2026</div><div><i class='mono'>Scope</i>Shooting, editing, reels</div><div><i class='mono'>Brief</i>Show how a packaging maker's boxes and bags are made and used, in reels for Instagram.</div></div>
+<div class="bleed cm rv"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><img src="../img/origapack/board.jpg" alt="Four reel frames: printer, kraft bag, gift box, egg"><span class="fmt mono">Reels · 4 directions</span></div>
+<section class="sec rv"><div class="n mono">01</div><h3>Approach</h3><div class="txt"><p>Short edits built for the feed: the product shows up in the first second, and the cuts follow the sound.</p><p>Four directions: the print floor, coloured kraft bags, the product range, and a stop-motion egg in a marbled box.</p></div></section><div class="pair rv"><img src="../img/origapack/egg.jpg" alt="Egg in a marbled box" loading="lazy"><img src="../img/origapack/print.jpg" alt="Printer on the factory floor" loading="lazy"></div>
+
+<a class="next rv" href="career-week.html" style="--acc:var(--y)">
+  <div class="top2 mono"><span>Next project</span><span><i class="chip"></i>03 / 04</span></div>
+  <h2>Career Week →</h2>
+</a>
+</main>
+<footer class="slug mono"><svg class="reg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 0v24M0 12h24"/></svg><span>Uğur Akdoğan — Portfolio 2026</span><span>Page 03</span><span class="cmyk" aria-hidden="true"><i style="background:var(--c)"></i><i style="background:var(--m)"></i><i style="background:var(--y)"></i><i style="background:var(--k)"></i></span><span><a href="mailto:ugurak123@gmail.com">Email</a> · <a href="https://www.linkedin.com/in/ugurakdogannn" target="_blank" rel="noopener">LinkedIn</a></span><svg class="reg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 0v24M0 12h24"/></svg></footer>
+</div>
+<script>
+(()=>{
+const els=document.querySelectorAll('.rv');
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
+// live size label on the selection box
+document.querySelectorAll('[data-dim]').forEach(el=>{const out=el.querySelector('.dim');const f=()=>{out.textContent=Math.round(el.offsetWidth)+' × '+Math.round(el.offsetHeight)};f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f)});
+// horizontal work rail
+const rail=document.querySelector('[data-rail]');if(!rail)return;
+const track=rail.querySelector('.track'),bar=rail.querySelector('.bar i'),cnt=rail.querySelector('.count b'),cards=[...track.querySelectorAll('.card')];
+const mq=matchMedia('(min-width:821px) and (prefers-reduced-motion:no-preference)');
+let dist=0;
+const setCount=x=>{let k=0;cards.forEach((c,i)=>{if(c.offsetLeft-x<innerWidth*.45)k=i});cnt.textContent=String(Math.min(k+1,4)).padStart(2,'0')};
+function onScroll(){if(!mq.matches)return;const p=Math.min(1,Math.max(0,-rail.getBoundingClientRect().top/dist||0));track.style.transform='translate3d('+(-p*dist)+'px,0,0)';bar.style.transform='scaleX('+p+')';setCount(p*dist)}
+function size(){if(!mq.matches){rail.classList.add('native');rail.style.height='';track.style.transform='';return}
+rail.classList.remove('native');dist=Math.max(0,track.scrollWidth-innerWidth);rail.style.height=(dist+innerHeight)+'px';onScroll()}
+track.addEventListener('scroll',()=>{if(mq.matches)return;const p=track.scrollLeft/Math.max(1,track.scrollWidth-track.clientWidth);bar.style.transform='scaleX('+p+')';setCount(track.scrollLeft)},{passive:true});
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',size);mq.addEventListener('change',size);addEventListener('load',size);size();
+})();
+</script>
+</body>
+</html>
