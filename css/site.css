@@ -92,6 +92,10 @@ img{display:block;max-width:100%;height:auto}
 .vid .snd:hover{background:var(--m)}
 .vid.on .snd{background:var(--m)}
 
+/* 404 */
+.nf{min-height:60vh}
+.nf-go{margin-top:48px}.nf-go a{border-bottom:1px solid currentColor}
+
 /* index */
 .index{margin-top:clamp(80px,9vw,140px);border-top:1px solid var(--ink)}
 .index .lbl{padding:14px 0;color:var(--mute);border-bottom:1px solid var(--line)}
