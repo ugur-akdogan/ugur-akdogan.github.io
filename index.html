@@ -25,7 +25,7 @@
 <main>
 <section class="hero">
   <div class="kick mono rv"><span>Portfolio 2026</span><span>Selected work (01—04)</span><span>Identity · Print · Motion</span></div>
-  <h1 class="rv">I design identities, posters and short-form video, from <span class="sel" data-dim>screen<i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><b class="dim mono" aria-hidden="true"></b></span> to <span class="cm prt"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>print</span>.</h1>
+  <h1 class="rv">I design identities, posters and short-form video, from <span class="sel" data-dim>screen<i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><b class="dim mono" aria-hidden="true"></b></span> to <span class="cm prt"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i>print.</span></h1>
 </section>
 <section class="rail" data-rail aria-label="Selected work">
   <div class="pin">
@@ -69,13 +69,19 @@ const els=document.querySelectorAll('.rv');
 if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{rootMargin:'0px 0px -8% 0px'});els.forEach(e=>io.observe(e))}else els.forEach(e=>e.classList.add('in'));
 // live size label on the selection box
 document.querySelectorAll('[data-dim]').forEach(el=>{const out=el.querySelector('.dim');const f=()=>{out.textContent=Math.round(el.offsetWidth)+' × '+Math.round(el.offsetHeight)};f();addEventListener('resize',f);document.fonts&&document.fonts.ready.then(f)});
+// videos: play only while on screen; one sound at a time
+const vs=[...document.querySelectorAll('video[data-auto]')];
+if(vs.length&&'IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});vs.forEach(v=>vo.observe(v))}
+document.querySelectorAll('.vid .snd').forEach(b=>b.addEventListener('click',()=>{const v=b.parentNode.querySelector('video'),on=v.muted;
+document.querySelectorAll('.vid').forEach(f=>{const x=f.querySelector('video');x.muted=true;f.classList.remove('on');const y=f.querySelector('.snd');y.textContent='Sound off';y.setAttribute('aria-pressed','false')});
+if(on){v.muted=false;v.currentTime=0;v.play().catch(()=>{});b.parentNode.classList.add('on');b.textContent='Sound on';b.setAttribute('aria-pressed','true')}}));
 // horizontal work rail
 const rail=document.querySelector('[data-rail]');if(!rail)return;
 const track=rail.querySelector('.track'),bar=rail.querySelector('.bar i'),cnt=rail.querySelector('.count b'),cards=[...track.querySelectorAll('.card')];
 const mq=matchMedia('(min-width:821px) and (prefers-reduced-motion:no-preference)');
 let dist=0;
 const setCount=x=>{let k=0;cards.forEach((c,i)=>{if(c.offsetLeft-x<innerWidth*.45)k=i});cnt.textContent=String(Math.min(k+1,4)).padStart(2,'0')};
-function onScroll(){if(!mq.matches)return;const p=Math.min(1,Math.max(0,-rail.getBoundingClientRect().top/dist||0));track.style.transform='translate3d('+(-p*dist)+'px,0,0)';bar.style.transform='scaleX('+p+')';setCount(p*dist)}
+function onScroll(){if(!mq.matches)return;const p=Math.min(1,Math.max(0,-rail.getBoundingClientRect().top/dist||0));track.style.transform='translate3d('+(-p*dist)+'px,0,0)';bar.style.transform='scaleX('+p+')';setCount(p*dist+p*innerWidth*.4)}
 function size(){if(!mq.matches){rail.classList.add('native');rail.style.height='';track.style.transform='';return}
 rail.classList.remove('native');dist=Math.max(0,track.scrollWidth-innerWidth);rail.style.height=(dist+innerHeight)+'px';onScroll()}
 track.addEventListener('scroll',()=>{if(mq.matches)return;const p=track.scrollLeft/Math.max(1,track.scrollWidth-track.clientWidth);bar.style.transform='scaleX('+p+')';setCount(track.scrollLeft)},{passive:true});
