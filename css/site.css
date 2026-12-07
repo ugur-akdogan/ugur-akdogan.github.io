@@ -50,7 +50,9 @@ img{display:block;max-width:100%;height:auto}
 .sel .h1{left:calc(-.04em - 5px);top:calc(-.04em - 5px)}.sel .h2{right:calc(-.04em - 5px);top:calc(-.04em - 5px)}
 .sel .h3{left:calc(-.04em - 5px);bottom:calc(-.04em - 5px)}.sel .h4{right:calc(-.04em - 5px);bottom:calc(-.04em - 5px)}
 .sel .dim{position:absolute;left:50%;top:calc(100% + 14px);transform:translateX(-50%);background:var(--sel);color:#fff;padding:3px 7px;font-size:11px;letter-spacing:.04em;white-space:nowrap;line-height:1.4}
-.prt{display:inline-block;line-height:.98;--gap:.05em;--len:.15em;padding:0 .04em;margin:0 0 0 .26em}
+.nw{white-space:nowrap}
+.hero .sub{font-size:clamp(19px,1.6vw,26px);line-height:1.45;color:var(--mute);margin:clamp(24px,2.4vw,36px) 0 0;max-width:32em}
+.prt{display:inline-block;line-height:.98;--gap:.05em;--len:.13em;padding:0 .04em;margin:.3em 0 .06em .24em;vertical-align:baseline}
 .prt>i{color:var(--m)}.prt>i::before,.prt>i::after{width:max(2px,.02em)}.prt>i::before{width:var(--len);height:max(2px,.02em)}
 
 /* horizontal work rail */
