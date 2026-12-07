@@ -75,7 +75,7 @@ img{display:block;max-width:100%;height:auto}
 .card.end{align-self:stretch;justify-content:center}
 .endbox{width:clamp(260px,22vw,360px);aspect-ratio:3/4;background:var(--ink);color:var(--bg);padding:28px;display:flex;flex-direction:column;justify-content:space-between;transition:background .3s}
 .endbox .reg{width:28px;height:28px}
-.endbox p{color:var(--bg);font-size:clamp(26px,2.2vw,36px);line-height:1.1;font-weight:800;letter-spacing:-.022em}
+.endbox p{color:var(--bg);font-size:clamp(22px,1.8vw,30px);line-height:1.1;font-weight:800;letter-spacing:-.022em}
 .card.end:hover .endbox{background:var(--m)}
 
 /* native fallback (phones, reduced motion): swipe */
@@ -187,7 +187,8 @@ img{display:block;max-width:100%;height:auto}
   .board{aspect-ratio:auto;flex-wrap:wrap;gap:14px;padding:32px 18px}
   .board.four>*{width:calc(50% - 7px)}
   .pair{grid-template-columns:1fr}
-  .vids{grid-template-columns:1fr 1fr;gap:40px 28px}
+  .vids{grid-template-columns:1fr 1fr;gap:48px 28px}
+  .vid .snd{font-size:10px;padding:4px 6px;right:6px;bottom:6px}
   .list .row{grid-template-columns:1fr;gap:2px}.list .row span:nth-child(4){text-align:left}
   .slug span:nth-of-type(3){margin-left:0}
 }

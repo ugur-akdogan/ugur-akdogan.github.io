@@ -56,8 +56,8 @@ document.querySelectorAll('[data-dim]').forEach(el=>{const out=el.querySelector(
 const vs=[...document.querySelectorAll('video[data-auto]')];
 if(vs.length&&'IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});vs.forEach(v=>vo.observe(v))}
 document.querySelectorAll('.vid .snd').forEach(b=>b.addEventListener('click',()=>{const v=b.parentNode.querySelector('video'),on=v.muted;
-document.querySelectorAll('.vid').forEach(f=>{const x=f.querySelector('video');x.muted=true;f.classList.remove('on');const y=f.querySelector('.snd');y.textContent='Sound off';y.setAttribute('aria-pressed','false')});
-if(on){v.muted=false;v.currentTime=0;v.play().catch(()=>{});b.parentNode.classList.add('on');b.textContent='Sound on';b.setAttribute('aria-pressed','true')}}));
+document.querySelectorAll('.vid').forEach(f=>{const x=f.querySelector('video');x.muted=true;f.classList.remove('on');const y=f.querySelector('.snd');y.textContent='Play sound';y.setAttribute('aria-pressed','false')});
+if(on){v.muted=false;v.currentTime=0;v.play().catch(()=>{});b.parentNode.classList.add('on');b.textContent='Mute';b.setAttribute('aria-pressed','true')}}));
 // horizontal work rail
 const rail=document.querySelector('[data-rail]');if(!rail)return;
 const track=rail.querySelector('.track'),bar=rail.querySelector('.bar i'),cnt=rail.querySelector('.count b'),cards=[...track.querySelectorAll('.card')];

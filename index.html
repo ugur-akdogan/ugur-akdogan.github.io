@@ -35,13 +35,13 @@
       <div class="frame cm"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><img src="img/kt/01.jpg" width="2400" height="1500" alt="IMU Career Community logo on ultramarine"><span class="fmt mono">Identity · 67-page guideline</span></div>
       <div class="cap"><span class="n mono"><i class="chip"></i>01 / C</span><h2>IMU Career Community</h2><p>A K drawn as two paths meeting at a crossing, and a 67-page guideline a student team now designs from.</p><span class="go mono">View project →</span></div>
     </a><a class="card" href="work/origapack.html" style="--acc:var(--m)">
-      <div class="frame cm"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><img src="img/origapack/cover-45.jpg" width="1080" height="1350" alt="Egg in a marbled Origapack box"><span class="fmt mono">Reels · Instagram</span></div>
+      <div class="frame cm"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><video src="video/prev-origapack.mp4" poster="video/prev-origapack.jpg" muted loop playsinline preload="none" data-auto style="aspect-ratio:1080/1350" aria-label="Egg in a marbled Origapack box"></video><span class="fmt mono">Reels · Instagram</span></div>
       <div class="cap"><span class="n mono"><i class="chip"></i>02 / M</span><h2>Origapack</h2><p>Reels shot on the print floor and cut to the sound, for a packaging maker's Instagram.</p><span class="go mono">View project →</span></div>
     </a><a class="card" href="work/career-week.html" style="--acc:var(--y)">
       <div class="frame cm"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><img src="img/career-week/cover-169.jpg" width="2000" height="1125" alt="Career Week posters on a yellow wall"><span class="fmt mono">4 posters · 5 lanyards</span></div>
       <div class="cap"><span class="n mono"><i class="chip"></i>03 / Y</span><h2>Career Week</h2><p>Four posters that read as one series on the wall, and lanyards where the colour tells you the team.</p><span class="go mono">View project →</span></div>
     </a><a class="card" href="work/lcrn-edits.html" style="--acc:var(--k)">
-      <div class="frame cm"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><img src="img/lcrn/1.jpg" width="675" height="1200" alt="Frame from an aviation edit"><span class="fmt mono">Edits · 9:16</span></div>
+      <div class="frame cm"><i class="tl"></i><i class="tr"></i><i class="bl"></i><i class="br"></i><video src="video/prev-lcrn.mp4" poster="video/prev-lcrn.jpg" muted loop playsinline preload="none" data-auto style="aspect-ratio:675/1200" aria-label="Frame from an aviation edit"></video><span class="fmt mono">Edits · 9:16</span></div>
       <div class="cap"><span class="n mono"><i class="chip"></i>04 / K</span><h2>LCRN Edits</h2><p>Aviation edits for a personal Instagram account, made to practise pacing and sound.</p><span class="go mono">View project →</span></div>
     </a>
     <a class="card end" href="about.html"><div class="endbox"><svg class="reg" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="6.5"/><path d="M12 0v24M0 12h24"/></svg><p>About me, experience and contact</p><span class="mono">About →</span></div></a>
@@ -73,8 +73,8 @@ document.querySelectorAll('[data-dim]').forEach(el=>{const out=el.querySelector(
 const vs=[...document.querySelectorAll('video[data-auto]')];
 if(vs.length&&'IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.play().catch(()=>{})}else v.pause()}),{threshold:.25});vs.forEach(v=>vo.observe(v))}
 document.querySelectorAll('.vid .snd').forEach(b=>b.addEventListener('click',()=>{const v=b.parentNode.querySelector('video'),on=v.muted;
-document.querySelectorAll('.vid').forEach(f=>{const x=f.querySelector('video');x.muted=true;f.classList.remove('on');const y=f.querySelector('.snd');y.textContent='Sound off';y.setAttribute('aria-pressed','false')});
-if(on){v.muted=false;v.currentTime=0;v.play().catch(()=>{});b.parentNode.classList.add('on');b.textContent='Sound on';b.setAttribute('aria-pressed','true')}}));
+document.querySelectorAll('.vid').forEach(f=>{const x=f.querySelector('video');x.muted=true;f.classList.remove('on');const y=f.querySelector('.snd');y.textContent='Play sound';y.setAttribute('aria-pressed','false')});
+if(on){v.muted=false;v.currentTime=0;v.play().catch(()=>{});b.parentNode.classList.add('on');b.textContent='Mute';b.setAttribute('aria-pressed','true')}}));
 // horizontal work rail
 const rail=document.querySelector('[data-rail]');if(!rail)return;
 const track=rail.querySelector('.track'),bar=rail.querySelector('.bar i'),cnt=rail.querySelector('.count b'),cards=[...track.querySelectorAll('.card')];
