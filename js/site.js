@@ -6,11 +6,12 @@ const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const $=(s,r=D)=>r.querySelector(s), $$=(s,r=D)=>[...r.querySelectorAll(s)];
 
 /* videos: play only while on screen; one sound at a time */
+const TR=D.documentElement.lang==='tr',SND=TR?'Sesi aç':'Play sound',MUTE=TR?'Sesi kapat':'Mute';
 const vs=$$('video[data-auto]');
 if(vs.length&&'IntersectionObserver' in window){const vo=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting)v.play().catch(()=>{});else v.pause()}),{threshold:.25});vs.forEach(v=>vo.observe(v))}
 $$('.vid .snd').forEach(b=>b.addEventListener('click',()=>{const v=b.parentNode.querySelector('video'),on=v.muted;
-  $$('.vid').forEach(f=>{const x=$('video',f);x.muted=true;f.classList.remove('on');const y=$('.snd',f);if(y){y.textContent='Play sound';y.setAttribute('aria-pressed','false')}});
-  if(on){v.muted=false;v.currentTime=0;v.play().catch(()=>{});b.parentNode.classList.add('on');b.textContent='Mute';b.setAttribute('aria-pressed','true')}}));
+  $$('.vid').forEach(f=>{const x=$('video',f);x.muted=true;f.classList.remove('on');const y=$('.snd',f);if(y){y.textContent=SND;y.setAttribute('aria-pressed','false')}});
+  if(on){v.muted=false;v.currentTime=0;v.play().catch(()=>{});b.parentNode.classList.add('on');b.textContent=MUTE;b.setAttribute('aria-pressed','true')}}));
 
 if(!window.gsap){$$('.rv').forEach(e=>e.style.opacity=1);return}
 gsap.registerPlugin(ScrollTrigger);

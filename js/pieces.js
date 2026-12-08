@@ -68,56 +68,56 @@ function D(e) {
 	t.scene.add(T);
 	let E = new h();
 	T.add(E), E.rotation.x = -.6;
-	let D = /* @__PURE__ */ new Map(), O = (e) => e < 1 || e > o ? Promise.resolve(null) : (D.has(e) || D.set(e, t.tex(`${i}${String(a[e - 1]).padStart(2, "0")}.webp`)), D.get(e)), k = (e) => {
-		for (let t = 2 * e - 5; t <= 2 * e + 8; t++) O(t);
-	}, A = (e = 0) => new c({
+	let D = /* @__PURE__ */ new Map(), ee = (e) => e < 1 || e > o ? Promise.resolve(null) : (D.has(e) || D.set(e, t.tex(`${i}${String(a[e - 1]).padStart(2, "0")}.webp`)), D.get(e)), O = (e) => {
+		for (let t = 2 * e - 5; t <= 2 * e + 8; t++) ee(t);
+	}, k = (e = 0) => new c({
 		color: "#f3f1ec",
 		roughness: .88,
 		side: e
-	}), j = (e, t, n) => {
-		e.map = null, e.color.set("#f3f1ec"), e.needsUpdate = !0, O(t).then((r) => {
+	}), A = (e, t, n) => {
+		e.map = null, e.color.set("#f3f1ec"), e.needsUpdate = !0, ee(t).then((r) => {
 			e.userData.want === t && r && (n && (r = r.clone(), r.repeat.x = -1, r.offset.x = 1, r.needsUpdate = !0), e.map = r, e.color.set("#ffffff"), e.needsUpdate = !0);
 		}), e.userData.want = t;
-	}, ee = new x({
+	}, te = new x({
 		color: "#15154a",
 		roughness: .55,
 		clearcoat: .3,
 		clearcoatRoughness: .4
-	}), M = new c({
+	}), ne = new c({
 		color: "#e6e2d8",
 		roughness: 1
-	}), N = new S(new d(1.04, 1.4640625, .02), ee), P = N.clone();
-	N.position.set(-1 / 2 - .01, 0, -.01), P.position.set(.51, 0, -.01);
-	let F = new S(new d(.99, 1.4100625, 1), M), I = F.clone();
-	F.position.x = -.496, I.position.x = 1 / 2 - .004, E.add(N, P, F, I);
-	let L = (e) => .035 * Math.sin(Math.min(1, e * 4) * Math.PI / 2);
-	function R(e) {
+	}), j = new S(new d(1.04, 1.4640625, .02), te), M = j.clone();
+	j.position.set(-1 / 2 - .01, 0, -.01), M.position.set(.51, 0, -.01);
+	let N = new S(new d(.99, 1.4100625, 1), ne), P = N.clone();
+	N.position.x = -.496, P.position.x = 1 / 2 - .004, E.add(j, M, N, P);
+	let F = (e) => .035 * Math.sin(Math.min(1, e * 4) * Math.PI / 2);
+	function I(e) {
 		let t = new n(1, l, 24, 1), r = t.attributes.position;
 		for (let t = 0; t < r.count; t++) {
 			let n = r.getX(t) + 1 / 2;
-			r.setX(t, e > 0 ? n : n - 1), r.setZ(t, L(e > 0 ? n / 1 : 1 - n / 1));
+			r.setX(t, e > 0 ? n : n - 1), r.setZ(t, F(e > 0 ? n / 1 : 1 - n / 1));
 		}
 		return t.computeVertexNormals(), t;
 	}
-	let z = A(), B = A(), V = new S(R(-1), z), H = new S(R(1), B);
-	E.add(V, H);
-	let U = document.createElement("canvas");
-	U.width = 256, U.height = 4;
+	let L = k(), R = k(), z = new S(I(-1), L), B = new S(I(1), R);
+	E.add(z, B);
+	let V = document.createElement("canvas");
+	V.width = 256, V.height = 4;
 	{
-		let e = U.getContext("2d"), t = e.createLinearGradient(0, 0, 256, 0);
+		let e = V.getContext("2d"), t = e.createLinearGradient(0, 0, 256, 0);
 		t.addColorStop(0, "rgba(0,0,0,0)"), t.addColorStop(.42, "rgba(0,0,0,.05)"), t.addColorStop(.5, "rgba(0,0,0,.32)"), t.addColorStop(.58, "rgba(0,0,0,.05)"), t.addColorStop(1, "rgba(0,0,0,0)"), e.fillStyle = t, e.fillRect(0, 0, 256, 4);
 	}
-	let W = new S(new n(.5, l), new f({
-		map: new y(U),
+	let H = new S(new n(.5, l), new f({
+		map: new y(V),
 		transparent: !0,
 		depthWrite: !1
 	}));
-	E.add(W);
-	let G = new n(1, l, 32, 1), te = A(0), ne = A(1), K = new h();
-	K.add(new S(G, te), new S(G, ne)), K.visible = !1, E.add(K);
-	let q = { t: 0 };
-	function re(e, t, n) {
-		let r = G.attributes.position, i = 1.5 * Math.sin(Math.PI * e) * (1 - 2 * e), a = 0, o = 0, s = [0], c = [0], l = 1 / 32;
+	E.add(H);
+	let U = new n(1, l, 32, 1), W = k(0), re = k(1), G = new h();
+	G.add(new S(U, W), new S(U, re)), G.visible = !1, E.add(G);
+	let K = { t: 0 };
+	function ie(e, t, n) {
+		let r = U.attributes.position, i = 1.5 * Math.sin(Math.PI * e) * (1 - 2 * e), a = 0, o = 0, s = [0], c = [0], l = 1 / 32;
 		for (let t = 1; t <= 32; t++) {
 			let n = (t - .5) / 32, r = u.clamp(Math.PI * e + i * n ** 1.4, 0, Math.PI);
 			a += Math.cos(r) * l, o += Math.sin(r) * l, s.push(a), c.push(o);
@@ -125,16 +125,16 @@ function D(e) {
 		let d = u.lerp(t, n, e) + .003;
 		for (let t = 0; t < r.count; t++) {
 			let n = t % 33;
-			r.setX(t, s[n]), r.setZ(t, c[n] + d + L(n / 32) * Math.abs(Math.cos(Math.PI * e)));
+			r.setX(t, s[n]), r.setZ(t, c[n] + d + F(n / 32) * Math.abs(Math.cos(Math.PI * e)));
 		}
-		r.needsUpdate = !0, G.computeVertexNormals();
+		r.needsUpdate = !0, U.computeVertexNormals();
 	}
-	let J = 0, ie = !1, Y = (e) => e * p, X = (e) => (m - e) * p;
+	let q = 0, J = !1, Y = (e) => e * p, X = (e) => (m - e) * p;
 	function ae(e) {
-		F.visible = N.visible = e > 0, F.scale.z = Math.max(1e-4, Y(e)), F.position.z = Y(e) / 2, I.scale.z = Math.max(1e-4, X(e)), I.position.z = X(e) / 2, V.position.z = Y(e) + 5e-4, H.position.z = X(e) + 5e-4, W.position.z = Math.max(Y(e), X(e)) + .002, V.visible = W.visible = e > 0, H.visible = 2 * e + 1 <= o;
+		N.visible = j.visible = e > 0, N.scale.z = Math.max(1e-4, Y(e)), N.position.z = Y(e) / 2, P.scale.z = Math.max(1e-4, X(e)), P.position.z = X(e) / 2, z.position.z = Y(e) + 5e-4, B.position.z = X(e) + 5e-4, H.position.z = Math.max(Y(e), X(e)) + .002, z.visible = H.visible = e > 0, B.visible = 2 * e + 1 <= o;
 	}
 	function oe(e) {
-		j(z, 2 * e), j(B, 2 * e + 1), ae(e), k(e), se(e);
+		A(L, 2 * e), A(R, 2 * e + 1), ae(e), O(e), se(e);
 	}
 	function se(e) {
 		let t = e ? String(a[2 * e - 1]).padStart(2, "0") : "", n = 2 * e + 1 <= o ? String(a[2 * e]).padStart(2, "0") : "";
@@ -146,19 +146,19 @@ function D(e) {
 		ease: "power3.inOut"
 	});
 	function le(e) {
-		if (ie || e > 0 && J >= g || e < 0 && J <= 0) return !1;
-		ie = !0, e > 0 ? (j(te, 2 * J + 1), j(ne, 2 * J + 2, !0), j(B, 2 * J + 3), q.t = 0, H.visible = 2 * J + 3 <= o, N.visible = F.visible = !0) : (j(te, 2 * J - 1), j(ne, 2 * J, !0), j(z, 2 * J - 2), q.t = 1, V.visible = J - 1 > 0);
-		let t = X(e > 0 ? J : J - 1), n = Y(e > 0 ? J + 1 : J);
-		return K.userData.z = [t, n], re(q.t, t, n), K.visible = !0, e > 0 && J === 0 && ce(1), !0;
+		if (J || e > 0 && q >= g || e < 0 && q <= 0) return !1;
+		J = !0, e > 0 ? (A(W, 2 * q + 1), A(re, 2 * q + 2, !0), A(R, 2 * q + 3), K.t = 0, B.visible = 2 * q + 3 <= o, j.visible = N.visible = !0) : (A(W, 2 * q - 1), A(re, 2 * q, !0), A(L, 2 * q - 2), K.t = 1, z.visible = q - 1 > 0);
+		let t = X(e > 0 ? q : q - 1), n = Y(e > 0 ? q + 1 : q);
+		return G.userData.z = [t, n], ie(K.t, t, n), G.visible = !0, e > 0 && q === 0 && ce(1), !0;
 	}
 	function ue(e, t) {
 		let n = e > 0 ? +!!t : +!t;
-		r.to(q, {
+		r.to(K, {
 			t: n,
-			duration: C ? .01 : .5 + .5 * Math.abs(n - q.t),
+			duration: C ? .01 : .5 + .5 * Math.abs(n - K.t),
 			ease: "power2.inOut",
 			onComplete() {
-				K.visible = !1, ie = !1, t && (J += e), oe(J), J === 0 && ce(0);
+				G.visible = !1, J = !1, t && (q += e), oe(q), q === 0 && ce(0);
 			}
 		});
 	}
@@ -166,7 +166,7 @@ function D(e) {
 		le(e) && ue(e, !0);
 	};
 	t.ticks.push(() => {
-		K.visible && re(q.t, ...K.userData.z);
+		G.visible && ie(K.t, ...G.userData.z);
 	}), v.onclick = () => Z(-1), b.onclick = () => Z(1), e.addEventListener("keydown", (e) => {
 		e.key === "ArrowRight" && (Z(1), e.preventDefault()), e.key === "ArrowLeft" && (Z(-1), e.preventDefault());
 	});
@@ -180,12 +180,12 @@ function D(e) {
 	}), Q.addEventListener("pointermove", (e) => {
 		if (!$) return;
 		let n = e.clientX - $.x, r = t.w * .45;
-		!$.d && Math.abs(n) > 10 && Math.abs(n) > Math.abs(e.clientY - $.y) && ($.d = n < 0 ? 1 : -1, le($.d) || ($.d = 2)), $.d === 1 && (q.t = u.clamp(-n / r, 0, 1)), $.d === -1 && (q.t = 1 - u.clamp(n / r, 0, 1));
+		!$.d && Math.abs(n) > 10 && Math.abs(n) > Math.abs(e.clientY - $.y) && ($.d = n < 0 ? 1 : -1, le($.d) || ($.d = 2)), $.d === 1 && (K.t = u.clamp(-n / r, 0, 1)), $.d === -1 && (K.t = 1 - u.clamp(n / r, 0, 1));
 	});
 	let de = (e) => {
 		if ($) {
-			if ($.d === 1) ue(1, q.t > .3);
-			else if ($.d === -1) ue(-1, q.t < .7);
+			if ($.d === 1) ue(1, K.t > .3);
+			else if ($.d === -1) ue(-1, K.t < .7);
 			else if (!$.d) {
 				let t = Q.getBoundingClientRect();
 				Z(e.clientX > t.left + t.width / 2 ? 1 : -1);
@@ -207,7 +207,7 @@ function D(e) {
 		t.frame(t.small ? 2.12 : 2.85, t.small ? 1.5 : 1.95), E.position.y = t.small ? 0 : .04;
 	}, t.size(), oe(0), e.classList.add("live");
 }
-var O = [
+var ee = [
 	["Audience", "#ffd200"],
 	["Career desk", "#8a4cc4"],
 	["Panel", "#ec121b"],
@@ -215,121 +215,121 @@ var O = [
 	["Social media", "#ec008c"],
 	["Host", "#00aeef"]
 ];
-function k(e) {
+function O(e) {
 	let r = w(e, 26);
 	if (!r) return;
-	let o = window.gsap, l = e.dataset.src, f = e.querySelector(".cap"), p = .5, _ = p * 836 / 512, v = new h();
-	r.scene.add(v);
-	let b = new h();
-	v.add(b);
-	let D = document.createElement("canvas");
-	D.width = 64, D.height = 256;
+	let o = window.gsap, l = e.dataset.src, f = e.dataset.names ? e.dataset.names.split("|") : null, p = e.querySelector(".cap"), _ = .5, v = _ * 836 / 512, b = new h();
+	r.scene.add(b);
+	let D = new h();
+	b.add(D);
+	let O = document.createElement("canvas");
+	O.width = 64, O.height = 256;
 	{
-		let e = D.getContext("2d");
+		let e = O.getContext("2d");
 		e.fillStyle = "#1b2350", e.fillRect(0, 0, 64, 256), e.fillStyle = "rgba(255,255,255,.05)";
 		for (let t = 0; t < 256; t += 3) e.fillRect(0, t, 64, 1);
 		e.save(), e.translate(32, 128), e.rotate(-Math.PI / 2), e.fillStyle = "#e9e6ff", e.font = "700 30px system-ui,sans-serif", e.textAlign = "center", e.textBaseline = "middle", e.fillText("MEGİ", 0, 1), e.restore();
 	}
-	let k = new y(D);
+	let k = new y(O);
 	k.colorSpace = g, k.wrapT = s, k.anisotropy = 8;
 	let A = new x({
 		color: "#c9ccd2",
 		metalness: 1,
 		roughness: .25
-	}), j = new c({
+	}), te = new c({
 		color: "#f4f4f2",
 		roughness: .6
-	}), ee = T(256, 418, 18), M = new m(E(p, _, .035), {
+	}), ne = T(256, 418, 18), j = new m(E(_, v, .035), {
 		depth: .006,
 		bevelEnabled: !1,
 		curveSegments: 6
 	});
-	M.translate(0, 0, -.003);
-	let N = O.map(([e, t], a) => {
-		let o = new h(), s = new h(), u = new h();
-		o.add(s), s.add(u);
-		let f = 2.05, m = new c({
+	j.translate(0, 0, -.003);
+	let M = ee.map(([e, t], a) => {
+		let o = f ? f[a] : e, s = new h(), u = new h(), p = new h();
+		s.add(u), u.add(p);
+		let m = 2.05, g = new c({
 			map: k.clone(),
 			roughness: .8,
 			side: 2
 		});
-		m.map.repeat.set(1, f / .36), m.map.needsUpdate = !0;
+		g.map.repeat.set(1, m / .36), g.map.needsUpdate = !0;
 		for (let e of [-1, 1]) {
-			let t = new S(new n(.075, f), m);
-			t.position.set(e * .07, -2.05 / 2 + .9 - .02, e * .004), t.rotation.z = -e * Math.asin(.14 / f), s.add(t);
+			let t = new S(new n(.075, m), g);
+			t.position.set(e * .07, -2.05 / 2 + .9 - .02, e * .004), t.rotation.z = -e * Math.asin(.14 / m), u.add(t);
 		}
-		let g = new S(new d(.06, .07, .022), A);
-		g.position.y = -1.13, s.add(g);
-		let v = new S(new i(.022, .005, 8, 20), A);
-		v.position.y = -1.18, u.add(v);
-		let y = new h();
-		y.position.y = -1.2 - _ / 2, u.add(y), y.add(new S(M, j));
-		let x = new c({
+		let y = new S(new d(.06, .07, .022), A);
+		y.position.y = -1.13, u.add(y);
+		let b = new S(new i(.022, .005, 8, 20), A);
+		b.position.y = -1.18, p.add(b);
+		let x = new h();
+		x.position.y = -1.2 - v / 2, p.add(x), x.add(new S(j, te));
+		let C = new c({
 			color: "#f4f4f2",
 			roughness: .45,
-			alphaMap: ee,
+			alphaMap: ne,
 			transparent: !0
-		}), C = new S(new n(p, _), x);
-		C.position.z = .0035;
-		let w = new S(new n(p, _), x);
-		return w.position.z = -.0035, w.rotation.y = Math.PI, y.add(C, w), r.tex(`${l}card${a}.webp`).then((e) => {
-			e && (x.map = e, x.color.set("#fff"), x.needsUpdate = !0);
-		}), b.add(o), {
-			pivot: o,
-			swing: s,
-			twist: u,
-			card: y,
-			hit: [C, w],
-			name: e,
+		}), w = new S(new n(_, v), C);
+		w.position.z = .0035;
+		let T = new S(new n(_, v), C);
+		return T.position.z = -.0035, T.rotation.y = Math.PI, x.add(w, T), r.tex(`${l}card${a}.webp`).then((e) => {
+			e && (C.map = e, C.color.set("#fff"), C.needsUpdate = !0);
+		}), D.add(s), {
+			pivot: s,
+			swing: u,
+			twist: p,
+			card: x,
+			hit: [w, T],
+			name: o,
 			col: t,
 			th: 0,
 			w: 0,
 			ps: 0,
 			pw: 0
 		};
-	}), P = .63;
-	N.forEach((e, t) => e.pivot.position.set((t - 2.5) * P, .95 + (t % 2 ? .05 : 0), 0));
-	let F = "", I = 0, L = 0;
+	}), N = .63;
+	M.forEach((e, t) => e.pivot.position.set((t - 2.5) * N, .95 + (t % 2 ? .05 : 0), 0));
+	let P = "", F = 0, I = 0;
 	r.fit = () => {
-		F = r.small ? "pan" : "row", r.frame(r.small ? 1.75 : 4.3, 2.3), v.position.y = .02;
+		P = r.small ? "pan" : "row", r.frame(r.small ? 1.75 : 4.3, 2.3), b.position.y = .02;
 	}, r.size();
-	let R = new t(), z = new a(), B = N.flatMap((e) => e.hit.map((t) => (t.userData.c = e, t))), V = 0, H = null, U = null, W = null, G = (e) => {
-		e && (f.innerHTML = `<i style="background:${e.col}"></i>${e.name}`);
+	let L = new t(), R = new a(), z = M.flatMap((e) => e.hit.map((t) => (t.userData.c = e, t))), B = 0, V = null, H = null, U = null, W = (e) => {
+		e && (p.innerHTML = `<i style="background:${e.col}"></i>${e.name}`);
 	};
 	e.addEventListener("pointermove", (t) => {
 		let n = e.getBoundingClientRect();
-		z.set((t.clientX - n.left) / n.width * 2 - 1, -(t.clientY - n.top) / n.height * 2 + 1), V = H == null ? 0 : (t.clientX - H) / Math.max(1, n.width), H = t.clientX, R.setFromCamera(z, r.cam);
-		let i = R.intersectObjects(B)[0], a = i && i.object.userData.c;
-		a && W == null && (a.w += V * 4, a.pw += V * 6), a !== U && (U = a, a && G(a)), W != null && (L -= (t.clientX - W) / n.width * 1.9, W = t.clientX);
+		R.set((t.clientX - n.left) / n.width * 2 - 1, -(t.clientY - n.top) / n.height * 2 + 1), B = V == null ? 0 : (t.clientX - V) / Math.max(1, n.width), V = t.clientX, L.setFromCamera(R, r.cam);
+		let i = L.intersectObjects(z)[0], a = i && i.object.userData.c;
+		a && U == null && (a.w += B * 4, a.pw += B * 6), a !== H && (H = a, a && W(a)), U != null && (I -= (t.clientX - U) / n.width * 1.9, U = t.clientX);
 	}), e.addEventListener("pointerleave", () => {
-		H = null, U = null;
+		V = null, H = null;
 	}), e.addEventListener("pointerdown", (t) => {
-		W = F === "pan" ? t.clientX : null;
+		U = P === "pan" ? t.clientX : null;
 		let n = e.getBoundingClientRect();
-		z.set((t.clientX - n.left) / n.width * 2 - 1, -(t.clientY - n.top) / n.height * 2 + 1), R.setFromCamera(z, r.cam);
-		let i = R.intersectObjects(B)[0];
-		if (i && F === "row") {
+		R.set((t.clientX - n.left) / n.width * 2 - 1, -(t.clientY - n.top) / n.height * 2 + 1), L.setFromCamera(R, r.cam);
+		let i = L.intersectObjects(z)[0];
+		if (i && P === "row") {
 			let e = i.object.userData.c;
-			e.pw += 9, G(e);
+			e.pw += 9, W(e);
 		}
 	}), addEventListener("pointerup", () => {
-		W = null;
+		U = null;
 	}), r.ticks.push((e, t) => {
 		let n = Math.max(1, Math.ceil(e / .008)), r = e / n;
-		for (let e = 0; e < n; e++) for (let e of N) e.w += (-6.289295562797695 * Math.sin(e.th) - .9 * e.w) * r, e.th += e.w * r, e.pw += (-6 * e.ps - 1.1 * e.pw) * r, e.ps += e.pw * r;
-		if (N.forEach((e, n) => {
+		for (let e = 0; e < n; e++) for (let e of M) e.w += (-6.289295562797695 * Math.sin(e.th) - .9 * e.w) * r, e.th += e.w * r, e.pw += (-6 * e.ps - 1.1 * e.pw) * r, e.ps += e.pw * r;
+		if (M.forEach((e, n) => {
 			let r = C ? 0 : Math.sin(t * .9 + n * 1.7) * .012;
 			e.swing.rotation.z = e.th + r, e.twist.rotation.y = e.ps + r * 4;
-		}), F === "pan") {
-			L = u.clamp(L, -1.575, 1.575);
-			let t = (L - I) * Math.min(1, e * 6);
-			I += t, b.position.x = -I, N.forEach((e) => {
+		}), P === "pan") {
+			I = u.clamp(I, -1.575, 1.575);
+			let t = (I - F) * Math.min(1, e * 6);
+			F += t, D.position.x = -F, M.forEach((e) => {
 				e.w -= t * .6;
 			});
-			let n = u.clamp(Math.round(I / P + 2.5), 0, 5);
-			N[n] !== U && (U = N[n], G(U));
-		} else b.position.x = 0;
-	}), G(N[2]), L = I = -.5 * P, N.forEach((e, t) => {
+			let n = u.clamp(Math.round(F / N + 2.5), 0, 5);
+			M[n] !== H && (H = M[n], W(H));
+		} else D.position.x = 0;
+	}), W(M[2]), I = F = -.5 * N, M.forEach((e, t) => {
 		e.pivot.position.y += 2.4, e.th = t % 2 ? -.35 : .35, o.to(e.pivot.position, {
 			y: "-=2.4",
 			duration: C ? .01 : 1.1,
@@ -338,4 +338,4 @@ function k(e) {
 		});
 	}), e.classList.add("live");
 }
-export { D as book, k as lanyards };
+export { D as book, O as lanyards };

@@ -38,6 +38,8 @@ h1,h2,h3{font-weight:800;letter-spacing:-.04em}
 .top nav a{padding:7px 15px;border-radius:99px;color:var(--tx2);transition:background .3s,color .3s}
 .top nav a:hover{color:var(--tx);background:rgba(255,255,255,.07)}
 .top nav a[aria-current]{background:var(--tx);color:#111}
+.top nav a.lng{font-size:.86em;letter-spacing:.06em;font-weight:600}
+.top .name{white-space:nowrap}
 .top.hide{transform:translateY(-120%)}
 
 /* line reveal */
@@ -356,3 +358,4 @@ body::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;heig
   .scrub{padding:20px 14px 58px}.scrub .mon{height:min(56svh,460px)}.scrub .clips{height:44px}
   .swap .chips{grid-template-columns:1fr;gap:8px}.swap button span{width:52px;height:32px}
 }
+@media (max-width:420px){.top nav a{padding:6px 9px;font-size:13px}.top nav a.lng{font-size:12px}}
