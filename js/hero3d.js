@@ -883,7 +883,7 @@ function G(t) {
 	_.setClearColor(0, 0), _.toneMapping = 7, _.toneMappingExposure = 1, _.outputColorSpace = x;
 	let y = new e();
 	y.environment = new w(_).fromScene(new k(), .04).texture, y.environmentIntensity = .75;
-	let S = new d(24, 1, .1, 60);
+	let S = new d(24, 1, 2.5, 14);
 	S.position.set(0, 0, 6.2);
 	let C = new h("#ffffff", 2.4);
 	C.position.set(-3, 4, 4), y.add(C);
@@ -1089,12 +1089,14 @@ function G(t) {
 		};
 	}
 	function H() {
-		let e = new v(), t = .7, n = 1.44, i = .022, a = new N({
+		let e = new v(), t = .7, n = 1.44, i = .022, a = (e, t) => {
+			e.material.polygonOffset = !0, e.material.polygonOffsetFactor = -t, e.material.polygonOffsetUnits = -4 * t, e.renderOrder = t;
+		}, o = new N({
 			color: "#8f8b84",
 			metalness: 1,
 			roughness: .3,
 			clearcoat: .3
-		}), o = new N({
+		}), c = new N({
 			color: "#3a3936",
 			metalness: 0,
 			roughness: .55,
@@ -1106,74 +1108,74 @@ function G(t) {
 			roughness: .1,
 			clearcoat: 1
 		});
-		let c = new P(new W(t, n, .066, 12, .11), a);
-		e.add(c);
-		let l = new P(new W(.688, 1.428, .004, 8, .104), o);
-		l.position.z = -.066 / 2 - .001, e.add(l);
-		let d = (e, t, n) => {
+		let l = new P(new W(t, n, .066, 12, .11), o);
+		e.add(l);
+		let d = new P(new W(.688, 1.428, .004, 8, .104), c);
+		d.position.z = -.066 / 2 - .001, a(d, 1), e.add(d);
+		let f = (e, t, n) => {
 			let r = document.createElement("canvas");
 			r.width = 512, r.height = Math.round(512 * t / e);
 			let i = r.getContext("2d");
 			return i.fillStyle = "#000", i.fillRect(0, 0, r.width, r.height), i.fillStyle = "#fff", i.beginPath(), i.roundRect(2, 2, r.width - 4, r.height - 4, n * 512 / e), i.fill(), new O(r);
-		}, f = new P(new r(.694, 1.434), new N({
+		}, m = new P(new r(.694, 1.434), new N({
 			color: "#020202",
 			roughness: .05,
 			clearcoat: 1,
-			alphaMap: d(.694, 1.434, .106),
+			alphaMap: f(.694, 1.434, .106),
 			transparent: !0
 		}));
-		f.position.z = .0335, e.add(f);
-		let m = t - 2 * i, h = n - 2 * i, g = document.createElement("video");
-		Object.assign(g, {
+		m.position.z = .0335, a(m, 1), e.add(m);
+		let h = t - 2 * i, g = n - 2 * i, _ = document.createElement("video");
+		Object.assign(_, {
 			src: s + "video/prev-gta.mp4",
 			muted: !0,
 			loop: !0,
 			playsInline: !0,
 			crossOrigin: "anonymous",
 			preload: "auto"
-		}), g.setAttribute("muted", ""), g.setAttribute("playsinline", "");
-		let _ = new F(g);
-		_.colorSpace = x;
-		let y = 9 / 16, b = m / h;
-		_.repeat.set(b / y, 1), _.offset.set((1 - b / y) / 2, 0);
-		let S = new P(new r(m, h), new p({
-			map: _,
-			alphaMap: d(m, h, .088),
+		}), _.setAttribute("muted", ""), _.setAttribute("playsinline", "");
+		let y = new F(_);
+		y.colorSpace = x;
+		let b = 9 / 16, S = h / g;
+		y.repeat.set(S / b, 1), y.offset.set((1 - S / b) / 2, 0);
+		let C = new P(new r(h, g), new p({
+			map: y,
+			alphaMap: f(h, g, .088),
 			transparent: !0,
 			toneMapped: !1
 		}));
-		S.position.z = .034, e.add(S);
-		let C = document.createElement("canvas");
-		C.width = 64, C.height = 256;
+		C.position.z = .034, a(C, 2), e.add(C);
+		let w = document.createElement("canvas");
+		w.width = 64, w.height = 256;
 		{
-			let e = C.getContext("2d"), t = e.createLinearGradient(0, 0, 64, 256);
+			let e = w.getContext("2d"), t = e.createLinearGradient(0, 0, 64, 256);
 			t.addColorStop(.25, "rgba(255,255,255,0)"), t.addColorStop(.4, "rgba(255,255,255,.10)"), t.addColorStop(.48, "rgba(255,255,255,0)"), e.fillStyle = t, e.fillRect(0, 0, 64, 256);
 		}
-		let w = new O(C), T = new P(new r(m, h), new p({
-			map: w,
-			alphaMap: d(m, h, .088),
+		let T = new O(w), E = new P(new r(h, g), new p({
+			map: T,
+			alphaMap: f(h, g, .088),
 			transparent: !0,
 			depthWrite: !1,
 			toneMapped: !1
 		}));
-		T.position.z = .0345, e.add(T);
-		let E = new P(new r(.2, .056), new p({
+		E.position.z = .0345, a(E, 3), e.add(E);
+		let D = new P(new r(.2, .056), new p({
 			color: "#000",
-			alphaMap: d(.2, .056, .028),
+			alphaMap: f(.2, .056, .028),
 			transparent: !0
 		}));
-		E.position.set(0, h / 2 - .05, .035), e.add(E);
-		let D = new P(new W(.3, .31, .018, 6, .07), new N({
+		D.position.set(0, g / 2 - .05, .035), a(D, 4), e.add(D);
+		let k = new P(new W(.3, .31, .018, 6, .07), new N({
 			color: "#45433f",
 			roughness: .2,
 			clearcoat: 1
 		}));
-		D.position.set(-.7 / 2 + .19, n / 2 - .19, -.066 / 2 - .009), e.add(D);
-		let k = new u({
+		k.position.set(-.7 / 2 + .19, n / 2 - .19, -.066 / 2 - .009), e.add(k);
+		let j = new u({
 			color: "#9b978f",
 			metalness: 1,
 			roughness: .25
-		}), j = new N({
+		}), M = new N({
 			color: "#06070b",
 			roughness: .02,
 			clearcoat: 1,
@@ -1186,18 +1188,18 @@ function G(t) {
 			[.075, 0]
 		].forEach(([t, n]) => {
 			let r = new v();
-			r.position.set(D.position.x + t, D.position.y + n, -.066 / 2 - .02);
-			let i = new P(new A(.056, .056, .02, 40), k);
+			r.position.set(k.position.x + t, k.position.y + n, -.066 / 2 - .02);
+			let i = new P(new A(.056, .056, .02, 40), j);
 			i.rotation.x = Math.PI / 2, r.add(i);
-			let a = new P(new A(.044, .044, .022, 40), j);
+			let a = new P(new A(.044, .044, .022, 40), M);
 			a.rotation.x = Math.PI / 2, r.add(a), e.add(r);
 		});
-		let M = new P(new A(.016, .016, .02, 24), new u({
+		let I = new P(new A(.016, .016, .02, 24), new u({
 			color: "#f4ead2",
 			emissive: "#3a3320",
 			roughness: .4
 		}));
-		return M.rotation.x = Math.PI / 2, M.position.set(D.position.x + .075, D.position.y + .105, -.066 / 2 - .02), e.add(M), [
+		return I.rotation.x = Math.PI / 2, I.position.set(k.position.x + .075, k.position.y + .105, -.066 / 2 - .02), e.add(I), [
 			[
 				-1,
 				.36,
@@ -1219,21 +1221,21 @@ function G(t) {
 				.2
 			]
 		].forEach(([t, n, r]) => {
-			let i = new P(new W(.012, r, .026, 3, .005), a);
+			let i = new P(new W(.012, r, .026, 3, .005), o);
 			i.position.set(t * .354, n, 0), e.add(i);
 		}), {
 			g: e,
 			glow: "rgba(226,66,122,.34)",
 			rim: "#ff9ac0",
 			ready: Promise.resolve(),
-			video: g,
+			video: _,
 			hit: [
-				S,
-				f,
-				c
+				C,
+				m,
+				l
 			],
 			enter(t) {
-				g.currentTime = 0, g.play().catch(() => {}), e.rotation.set(.35, -Math.PI * 2 + .6, -.15), e.position.y = -.9, t.fromTo(e.scale, {
+				_.currentTime = 0, _.play().catch(() => {}), e.rotation.set(.35, -Math.PI * 2 + .6, -.15), e.position.y = -.9, t.fromTo(e.scale, {
 					x: .001,
 					y: .001,
 					z: .001
@@ -1267,18 +1269,19 @@ function G(t) {
 					duration: .55,
 					ease: "power3.in"
 				}, .1).add(() => {
-					g.pause(), g.muted = !0;
+					_.pause(), _.muted = !0;
 				});
 			},
 			tick() {
-				w.offset.y = -e.parent.rotation.y * .35;
+				T.offset.y = -e.parent.rotation.y * .35;
 			},
 			tap() {
-				return g.muted = !g.muted, g.muted || g.play().catch(() => {}), !g.muted;
+				return _.muted = !_.muted, _.muted || _.play().catch(() => {}), !_.muted;
 			},
 			idle: .7,
 			spinMode: "sway",
-			baseYaw: -.32
+			baseYaw: -.32,
+			mss: .98
 		};
 	}
 	function U() {
@@ -1359,7 +1362,7 @@ function G(t) {
 	c(".glow");
 	let Y = () => {
 		let e = m.getBoundingClientRect();
-		K = e.width, q = e.height, J = innerWidth < 860, _.setPixelRatio(Math.min(devicePixelRatio, J ? 1.5 : 2)), _.setSize(K, q, !1), S.aspect = K / q, S.fov = J ? 30 : 24, S.updateProjectionMatrix();
+		K = e.width, q = e.height, J = innerWidth < 860, _.setPixelRatio(Math.min(devicePixelRatio, J ? 1.5 : 2)), _.setSize(K, q, !1), S.aspect = K / q, S.fov = 24, S.updateProjectionMatrix();
 	};
 	new ResizeObserver(Y).observe(m), Y();
 	let X = {
@@ -1390,7 +1393,7 @@ function G(t) {
 		}
 	};
 	m.addEventListener("pointerup", ne), m.addEventListener("pointercancel", ne), addEventListener("pointermove", (e) => {
-		X.tx = e.clientX / innerWidth - .5, X.ty = e.clientY / innerHeight - .5;
+		e.pointerType === "mouse" && (X.tx = e.clientX / innerWidth - .5, X.ty = e.clientY / innerHeight - .5);
 	}, { passive: !0 });
 	let re = l(".disc button"), Z = c(".cap"), ie = JSON.parse(t.dataset.items), Q = -1, ae = null, $ = null, oe = (e) => {
 		re.forEach((t, n) => {
@@ -1453,7 +1456,7 @@ function G(t) {
 		}
 		X.px += (X.tx - X.px) * .05, X.py += (X.ty - X.py) * .05, I.rotation.x = X.py * .18, I.rotation.z = -X.px * .04;
 		let i = f ? 0 : Math.sin(fe * 1.1) * .05;
-		I.position.set(J ? 0 : .95 + X.px * .1, (J ? -.02 : .05) + i, 0), I.scale.setScalar(J ? .84 * (r && r.ms || 1) : 1), z.material.opacity = .9 - i * 3, z.scale.setScalar(1 - i * .8), _.render(y, S), pe || (pe = !0, t.classList.add("live"));
+		I.position.set(J ? 0 : .95 + X.px * .1, (J ? -.1 : .05) + i, 0), I.scale.setScalar(J ? r && r.mss || .84 * (r && r.ms || 1) : 1), z.material.opacity = .9 - i * 3, z.scale.setScalar(1 - i * .8), _.render(y, S), pe || (pe = !0, t.classList.add("live"));
 	}
 	function he() {
 		if (ue) return;

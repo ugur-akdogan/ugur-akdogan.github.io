@@ -33,7 +33,7 @@ function w(t, n = 24) {
 		}, void 0, () => t(null))),
 		frame(e, t) {
 			let n = Math.tan(u.degToRad(s.fov / 2));
-			s.position.z = Math.max(t / 2 / n, e / 2 / (n * s.aspect));
+			s.position.z = Math.max(t / 2 / n, e / 2 / (n * s.aspect)), s.near = s.position.z * .4, s.far = s.position.z * 2.5, s.updateProjectionMatrix();
 		}
 	};
 	function y() {
