@@ -175,6 +175,7 @@ body::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;heig
 .bleed{position:relative;overflow:hidden;margin:0 var(--pad);border-radius:8px;background:#15161B}
 .bleed img{width:100%}
 .case{padding:0 var(--pad)}
+.part{margin-top:clamp(5rem,4rem + 4vw,8rem);padding-top:clamp(1.5rem,1rem + 1.5vw,2.5rem);border-top:1px solid var(--line)}.part .pn{display:block;font-size:14px;color:var(--mut);letter-spacing:.02em}.part h2{margin-top:14px;font-size:clamp(2.6rem,1.6rem + 3.6vw,5.4rem);line-height:.95}.part p{margin-top:16px;max-width:34em;font-size:clamp(1.062rem,.8rem + .5vw,1.25rem);line-height:1.5;color:var(--tx2)}.part+.sec{padding-top:clamp(2.5rem,2rem + 2vw,4rem)}
 .sec{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;padding:clamp(6rem,4.5rem + 5vw,10rem) 0 clamp(2.5rem,2.25rem + 2.5vw,4.5rem);align-items:start}
 .sec h3{grid-column:1/6;font-size:clamp(1.9rem,1.35rem + 1.5vw,3.2rem);line-height:1}
 .sec .txt{grid-column:6/12;font-size:clamp(1.125rem,.63rem + .7vw,1.32rem);line-height:1.6;color:var(--tx2)}
@@ -363,3 +364,41 @@ body::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;heig
   .swap .chips{grid-template-columns:1fr;gap:8px}.swap button span{width:52px;height:32px}
 }
 @media (max-width:420px){.top nav a{padding:6px 9px;font-size:13px}.top nav a.lng{font-size:12px}}
+
+/* selected work as a depth scene (js/derin.js, 8 Dec 2026). The cards stay as the reduced-motion / no-WebGL fallback. */
+.deep{position:relative;background:var(--bg)}
+.deep.deep-on>.hd,.deep.deep-on>.track,.deep.deep-on>.bar{display:none}
+.deep:not(.deep-on){padding:clamp(5rem,4rem + 4vw,8rem) 0 2rem}
+.deep:not(.deep-on) .hd{padding:0 var(--pad) 2rem;display:flex;justify-content:space-between;align-items:baseline}
+.deep:not(.deep-on) .track{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:28px;padding:0 var(--pad) 4rem}
+.deep:not(.deep-on) .bar{display:none}
+.dpstick{position:relative;height:100vh;height:100svh;overflow:hidden}
+.dpcv{position:absolute;inset:0;width:100%;height:100%;display:block}
+.dpstick.hov{cursor:pointer}
+.dpui{position:absolute;inset:0;pointer-events:none}
+.dphd{position:absolute;top:clamp(5.5rem,4.6rem + 2.4vw,7.5rem);left:var(--pad);right:var(--pad);display:flex;justify-content:space-between;font-size:14px;color:var(--mut)}
+.dpn{font-variant-numeric:tabular-nums}.dpn b{color:var(--tx);font-weight:600}
+.dpft{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(3.4rem,2.6rem + 2.4vw,5.4rem);display:flex;align-items:flex-end;justify-content:space-between;gap:28px}
+.dpt h3{font-size:clamp(2.5rem,.9rem + 5.6vw,7.6rem);line-height:.9;letter-spacing:-.045em;max-width:9.5ch;overflow:hidden;padding-bottom:.06em}
+.dpt h3 span,.dpt p span{display:inline-block}
+.dpt p{margin-top:16px;font-size:15px;color:var(--mut);display:flex;gap:16px;overflow:hidden}
+.dpt .dpk{color:var(--tx2)}
+.dpgo{pointer-events:auto;display:inline-flex;align-items:center;gap:10px;height:48px;padding:0 22px;border-radius:99px;background:var(--tx);color:#111;font-weight:600;font-size:15px;flex:none;transition:background .3s}
+.dpgo:hover{background:var(--acc)}.dpgo i{font-style:normal;transition:transform .4s var(--e)}.dpgo:hover i{transform:translate(2px,-2px)}
+.dpbar{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(1.5rem,1.1rem + 1vw,2.2rem);height:1px;background:var(--line)}
+.dpbar b{display:block;height:100%;background:var(--tx);transform-origin:0 50%;transform:scaleX(0)}
+/* fly-to-project: the cover takes the whole screen, then the project page's hero image picks it up */
+.flyov{position:fixed;inset:0;width:100vw;height:100vh;max-width:none;object-fit:cover;z-index:60;pointer-events:none;opacity:0}
+/* contact: the address is the headline */
+.end h2.mailh{font-size:clamp(1.7rem,.6rem + 5.4vw,6.8rem);line-height:1;letter-spacing:-.025em;overflow-wrap:anywhere}
+.end h2.mailh a{display:inline-block;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;padding-bottom:.08em;transition:background-size .6s var(--e),color .3s}
+.end h2.mailh a:hover,.end h2.mailh a:focus-visible{background-size:100% 2px;color:var(--acc)}
+.end h2.mailh i{font-style:normal;font-size:.45em;margin-left:.25em;vertical-align:.55em;color:var(--mut);transition:transform .5s var(--e),color .3s;display:inline-block}
+.end h2.mailh a:hover i{transform:translate(.08em,-.08em);color:var(--acc)}
+.work .end h2.mailh{font-size:clamp(1.6rem,.6rem + 4.2vw,5.2rem)}
+.top .name{font-size:17px;letter-spacing:-.01em}
+@media (max-width:860px){
+  .dpft{flex-direction:column;align-items:flex-start;gap:18px;bottom:3rem}
+  .dpt h3{font-size:clamp(2.2rem,1.4rem + 4vw,3.4rem);max-width:none}
+  .dpgo{height:44px}
+}

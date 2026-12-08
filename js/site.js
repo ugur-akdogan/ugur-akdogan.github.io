@@ -21,7 +21,7 @@ const E='expo.out';
 let lenis=null;
 if(!RM&&window.Lenis){
   lenis=new Lenis({duration:1.15,easing:t=>Math.min(1,1.001-Math.pow(2,-10*t))});
-  lenis.on('scroll',ScrollTrigger.update);
+  lenis.on('scroll',ScrollTrigger.update);window.lenisP=lenis;/* derin.js glides with it */
   gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
 }
 /* in-page links (#work, #contact) glide instead of jumping */
@@ -70,7 +70,7 @@ const sideways=(sec,curve)=>{
 const dragScroll=sec=>{if(!matchMedia('(pointer: fine)').matches)return;
   let down=false,x0=0,s0=0,moved=0;
   sec.addEventListener('pointerdown',e=>{if(e.button)return;down=true;moved=0;x0=e.clientX;s0=scrollY});
-  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;moved=Math.max(moved,Math.abs(dx));if(moved>5){const y=s0-dx*1.4;lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y)}});
+  addEventListener('pointermove',e=>{if(down&&!(e.buttons&1))down=false;if(!down)return;/* a press released outside the window ends the drag */const dx=e.clientX-x0;moved=Math.max(moved,Math.abs(dx));if(moved>5){const y=s0-dx*1.4;lenis?lenis.scrollTo(y,{immediate:true}):scrollTo(0,y)}});
   addEventListener('pointerup',()=>{down=false});
   sec.addEventListener('click',e=>{if(moved>5){e.preventDefault();e.stopPropagation()}},true);
   sec.addEventListener('dragstart',e=>e.preventDefault());
