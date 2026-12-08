@@ -24,7 +24,7 @@ if(!RM&&window.Lenis){
   gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0);
 }
 /* in-page links (#work, #contact) glide instead of jumping */
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');const t=id.length>1&&$(id);if(!t)return;e.preventDefault();
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const id=a.getAttribute('href');if(id==='#top'){e.preventDefault();lenis?lenis.scrollTo(0,{duration:1.6}):scrollTo({top:0,behavior:RM?'auto':'smooth'});return}const t=id.length>1&&$(id);if(!t)return;e.preventDefault();
   if(lenis)lenis.scrollTo(t,{duration:1.4});else t.scrollIntoView({behavior:RM?'auto':'smooth'});history.replaceState(null,'',id)}));
 
 /* header: hides while scrolling down, comes back on the way up */
