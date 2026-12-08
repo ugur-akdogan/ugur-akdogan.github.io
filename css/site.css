@@ -166,7 +166,7 @@ body::after{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:0;heig
 .ph{padding:160px var(--pad) clamp(2.5rem,2.25rem + 2.5vw,4rem)}
 .ph .kick{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:28px}
 .ph .kick span{font-size:13px;font-weight:600;border:1px solid #33323a;border-radius:99px;padding:5px 12px;color:var(--tx2)}
-.ph h1{font-size:clamp(3rem,2.4rem + 4.2vw,7.6rem);line-height:.92}
+.ph h1{font-size:min(clamp(3rem,2.4rem + 4.2vw,7.6rem),calc((100vw - 2 * var(--pad)) / (var(--w,10) * .45)));line-height:.92}
 .ph .idea{font-size:clamp(1.25rem,.765rem + .85vw,1.7rem);line-height:1.35;margin-top:30px;max-width:30em;color:var(--tx2)}
 .meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:0 var(--pad) clamp(3.5rem,2.7rem + 3vw,5.5rem);border-top:1px solid var(--line);padding-top:18px}
 .meta div{font-size:15px;line-height:1.45;color:var(--tx2)}
