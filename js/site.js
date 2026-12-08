@@ -38,6 +38,14 @@ if(FINE){
   });
 }
 
+/* header: light text over dark sections */
+const hdr=$$('.top a'),DARK='.show,.proc,.end,.next,.foot';
+const tone=()=>{hdr.forEach(a=>{const r=a.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+  const el=D.elementsFromPoint(x,y).find(e=>!e.closest('.top')&&!e.classList.contains('grain')&&!e.classList.contains('cur'));
+  a.classList.toggle('lt',!!(el&&el.closest(DARK)))});
+  if(hdr[0])$('.top').classList.toggle('dk',hdr[0].classList.contains('lt'))};
+lenis.on('scroll',tone);addEventListener('resize',tone);addEventListener('load',tone);tone();
+
 /* reveals */
 const first=$$('.ln>span').filter(s=>s.getBoundingClientRect().top<innerHeight);
 if(!RM){
@@ -55,8 +63,9 @@ if(show){
     if(i===k)return;const prev=slides[k],next=slides[i];k=i;
     tabs.forEach((b,j)=>b.classList.toggle('on',j===i));
     gsap.set(bars,{scaleX:0});
-    slides.forEach(s=>s.classList.toggle('on',s===next));
-    gsap.fromTo(next,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1.2,ease:'expo.inOut'});
+    slides.forEach(s=>{s.classList.toggle('on',s===next);s.classList.toggle('was',s===prev)});
+    if(prev)gsap.fromTo(next,{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0% 0 0 0)',duration:1.2,ease:'expo.inOut',onComplete:()=>prev.classList.remove('was')});
+    else gsap.fromTo(next,{opacity:0},{opacity:1,duration:1,ease:'power2.out'});
     gsap.fromTo($('.media',next),{scale:1.15},{scale:1,duration:1.8,ease:E});
     if(prev)gsap.to($('.media',prev),{yPercent:-8,duration:1.2,ease:'expo.inOut',onComplete:()=>gsap.set($('.media',prev),{yPercent:0})});
     const v=$('video',next);if(v){v.currentTime=0;v.play().catch(()=>{})}
@@ -101,12 +110,12 @@ if(proc){
   pt.to($('.scan',proc),{opacity:0,duration:.2}).to({},{duration:.4});
 }
 
-/* strip: frames open as they enter, track drifts with scroll, leans with speed */
+/* strip: pinned mid-screen; scrolling down moves the pieces sideways */
 const strip=$('.strip');
 if(strip){
-  const track=$('.track',strip);
-  gsap.to(track,{x:()=>-Math.max(0,track.scrollWidth-innerWidth+60),ease:'none',scrollTrigger:{trigger:strip,start:'top 30%',end:'bottom top',scrub:true,invalidateOnRefresh:true}});
-  $$('figure',strip).forEach((f,i)=>gsap.timeline({scrollTrigger:{trigger:strip,start:'top 75%'},delay:i*.07})
+  const track=$('.track',strip),dist=()=>Math.max(0,track.scrollWidth-innerWidth+60);
+  gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:strip,start:'top top',end:()=>'+='+dist(),pin:true,scrub:.6,invalidateOnRefresh:true}});
+  $$('figure',strip).forEach((f,i)=>gsap.timeline({scrollTrigger:{trigger:strip,start:'top 70%'},delay:i*.07})
     .to($('.fr',f),{clipPath:'inset(0 0 0% 0)',duration:1.3,ease:'expo.inOut'}).to($('img',f),{scale:1,duration:1.8,ease:E},'<.2'));
   const skew=gsap.quickTo($$('figure',strip),'skewX',{duration:.6,ease:'power3'});
   lenis.on('scroll',({velocity})=>skew(gsap.utils.clamp(-4,4,velocity*-.2)));
